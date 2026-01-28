@@ -13,8 +13,10 @@ import {
   Layers,
   Palette,
   FileCode,
-  Terminal,
-  Zap
+  Zap,
+  Settings,
+  ShieldCheck,
+  FileJson
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,28 +25,37 @@ gsap.registerPlugin(ScrollTrigger);
 
 const technologies = [
   // Frontend
+  { name: "HTML5 & CSS3", category: "Frontend", icon: Layout, description: "Structural Foundation" },
+  { name: "JavaScript", category: "Frontend", icon: FileJson, description: "Interactive Logic" },
   { name: "React", category: "Frontend", icon: Code2, description: "UI Library" },
   { name: "Next.js", category: "Frontend", icon: Layers, description: "React Framework" },
-  { name: "Tailwind CSS", category: "Frontend", icon: Palette, description: "Utility-first CSS" },
-  { name: "TypeScript", category: "Frontend", icon: FileCode, description: "Type Safety" },
-  
+  { name: "Tailwind CSS", category: "Frontend", icon: Palette, description: "Modern Styling" },
+
+  // CMS & PHP
+  { name: "PHP", category: "CMS & PHP", icon: FileCode, description: "Server-side Scripting" },
+  { name: "WordPress", category: "CMS & PHP", icon: Globe, description: "Content Management" },
+  { name: "Laravel", category: "CMS & PHP", icon: Box, description: "PHP Framework" },
+
   // Backend
   { name: "Node.js", category: "Backend", icon: Server, description: "Runtime Environment" },
-  { name: "Express", category: "Backend", icon: Cpu, description: "Web Framework" },
+  { name: "Express.js", category: "Backend", icon: Cpu, description: "Web Framework" },
   { name: "REST APIs", category: "Backend", icon: Globe, description: "Standardized API" },
-  
+
   // Database
-  { name: "PostgreSQL", category: "Database", icon: Database, description: "Relational DB" },
+  { name: "MySQL", category: "Database", icon: Database, description: "Relational DB" },
+  { name: "PostgreSQL", category: "Database", icon: Database, description: "Advanced SQL" },
   { name: "MongoDB", category: "Database", icon: Database, description: "NoSQL Database" },
-  
-  // DevOps
+
+  // Hosting & DevOps
   { name: "AWS", category: "Cloud", icon: Cloud, description: "Cloud Infrastructure" },
+  { name: "Vercel", category: "Hosting", icon: Zap, description: "Frontend Deployment" },
+  { name: "cPanel / Shared", category: "Hosting", icon: Settings, description: "Standard Hosting" },
   { name: "Docker", category: "DevOps", icon: Box, description: "Containerization" },
-  { name: "Vercel", category: "Hosting", icon: Zap, description: "Deployment Platform" },
-  
-  // Tools & Others
+
+  // Tools
   { name: "Git & GitHub", category: "Version Control", icon: GitBranch, description: "Collaboration" },
   { name: "SEO & Performance", category: "Optimization", icon: TrendingUp, description: "Growth & Speed" },
+  { name: "Security", category: "Best Practices", icon: ShieldCheck, description: "Data Protection" },
 ];
 
 export default function Technologies() {
@@ -84,6 +95,8 @@ export default function Technologies() {
   }, []);
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 768) return; // Disable hover animations on mobile
+
     const card = e.currentTarget;
     const icon = card.querySelector('.tech-icon');
     
@@ -142,10 +155,10 @@ export default function Technologies() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div ref={titleRef} className="text-center mb-16 md:mb-20">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 tracking-tight">
-            Technologies We <span className="text-primary">Use</span>
+            Our <span className="text-primary">Tech Stack</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            We build with a modern, scalable, and performance-driven tech stack designed to help your business grow and adapt.
+            Reliable, scalable, and performance-driven technologies built for long-term growth.
           </p>
         </div>
 
