@@ -5,6 +5,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Process from "@/components/Process";
 import Technologies from "@/components/Technologies";
 import Portfolio from "@/components/Portfolio";
+import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -18,6 +19,7 @@ export default function Landing() {
       <Process />
       <Technologies />
       <Portfolio />
+      <CTA />
       <Contact />
       <Footer />
     </div>
