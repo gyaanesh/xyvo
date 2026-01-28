@@ -33,7 +33,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <img src="/logo.svg" alt="XyvoNet Logo" className="w-8 h-8 rounded-md" />
+              <img src="/logo.svg" alt="XyvoNet Logo" className="w-8 h-8 rounded-md border border-primary" />
               <span className="text-xl font-bold text-foreground">XyvoNet</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
