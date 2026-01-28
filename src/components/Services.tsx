@@ -106,7 +106,7 @@ export default function Services() {
             Our <span className="text-primary">Services</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive digital solutions tailored to your business needs
+           Everything you need to build, launch, and scale online
           </p>
         </div>
 
