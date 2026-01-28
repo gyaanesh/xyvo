@@ -1,0 +1,2 @@
+print(default_api.executeCommandTool(command="npm install lenis --save"))
+print(default_api.createFileTool(file_path="src/types/lenis.d.ts", file_content="declare module 'lenis' {\n  export default class Lenis {\n    constructor(options?: any);\n    on(event: string, callback: (args: any) => void): void;\n    raf(time: number): void;\n    destroy(): void;\n    start(): void;\n    stop(): void;\n    scrollTo(target: any, options?: any): void;\n  }\n}\n"))
