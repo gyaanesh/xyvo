@@ -41,9 +41,7 @@ export default function Navbar() {
             transition={{ delay: 0.2 }}
             className="flex items-center space-x-2"
           >
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">X</span>
-            </div>
+            <img src="/logo.svg" alt="XyvoNet Logo" className="w-8 h-8 rounded-md" />
             <span className="text-xl font-bold text-foreground">XyvoNet</span>
           </motion.div>
 
