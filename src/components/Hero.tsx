@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Terminal, Activity, Globe } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import gsap from "gsap";
+import HeroAnimation from "./HeroAnimation";
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -43,19 +44,6 @@ export default function Hero() {
         x: 0,
         duration: 1,
       }, "-=1");
-
-      // Floating animation for the visual elements
-      gsap.to(".floating-card", {
-        y: -15,
-        duration: 3,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: {
-          each: 0.5,
-          from: "random"
-        }
-      });
 
     }, heroRef);
 
@@ -117,80 +105,7 @@ export default function Hero() {
 
           {/* Right Visual - Abstract Tech UI */}
           <div ref={visualRef} className="relative hidden lg:block h-[600px] w-full perspective-1000">
-            <div className="relative w-full h-full flex items-center justify-center">
-              
-              {/* Main Dashboard Card */}
-              <div className="floating-card absolute z-20 w-[400px] bg-card/80 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-6 transform rotate-y-12 rotate-x-6 hover:rotate-0 transition-transform duration-500">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/50" />
-                  </div>
-                  <div className="text-xs text-muted-foreground font-mono">dashboard.tsx</div>
-                </div>
-                <div className="space-y-4">
-                  <div className="flex gap-4">
-                    <div className="w-1/3 h-24 rounded-lg bg-primary/10 animate-pulse" />
-                    <div className="w-1/3 h-24 rounded-lg bg-accent/10 animate-pulse delay-75" />
-                    <div className="w-1/3 h-24 rounded-lg bg-secondary/10 animate-pulse delay-150" />
-                  </div>
-                  <div className="h-32 rounded-lg bg-muted/20 w-full p-4">
-                    <div className="flex items-end gap-2 h-full pb-2">
-                      {[40, 70, 45, 90, 60, 80, 50].map((h, i) => (
-                        <div key={i} className="flex-1 bg-primary/20 rounded-t-sm" style={{ height: `${h}%` }} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Code Snippet Card */}
-              <div className="floating-card absolute z-10 -right-4 top-20 w-[300px] bg-[#1e1e1e] border border-white/10 rounded-xl shadow-xl p-4 transform -rotate-6 translate-z-[-50px]">
-                <div className="flex items-center gap-2 mb-3 border-b border-white/5 pb-2">
-                  <Terminal className="w-4 h-4 text-blue-400" />
-                  <span className="text-xs text-gray-400">server.ts</span>
-                </div>
-                <div className="space-y-2 font-mono text-xs">
-                  <div className="text-pink-400">import <span className="text-white">React</span> from <span className="text-green-400">'react'</span>;</div>
-                  <div className="text-blue-400">const <span className="text-yellow-300">App</span> = () ={'>'} {'{'}</div>
-                  <div className="pl-4 text-white">return (</div>
-                  <div className="pl-8 text-green-400">{'<Performance />'}</div>
-                  <div className="pl-4 text-white">);</div>
-                  <div className="text-blue-400">{'}'};</div>
-                </div>
-              </div>
-
-              {/* Stats Card */}
-              <div className="floating-card absolute z-30 -left-8 bottom-32 w-[220px] bg-card border border-border rounded-xl shadow-xl p-4 transform rotate-3">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 bg-green-500/10 rounded-lg">
-                    <Activity className="w-5 h-5 text-green-500" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-muted-foreground">Performance</div>
-                    <div className="text-lg font-bold text-foreground">99.9%</div>
-                  </div>
-                </div>
-                <div className="w-full bg-muted/30 rounded-full h-1.5 mt-2">
-                  <div className="bg-green-500 h-1.5 rounded-full w-[99%]" />
-                </div>
-              </div>
-
-              {/* Global Reach Card */}
-              <div className="floating-card absolute z-0 right-10 bottom-20 w-[180px] bg-card/50 backdrop-blur-sm border border-border rounded-xl shadow-lg p-4 transform -rotate-3">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <Globe className="w-5 h-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-muted-foreground">Reach</div>
-                    <div className="text-sm font-bold text-foreground">Global</div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+            <HeroAnimation />
           </div>
         </div>
       </div>
