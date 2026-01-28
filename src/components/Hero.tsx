@@ -90,12 +90,20 @@ export default function Hero() {
             </p>
 
             <div ref={ctaRef} className="flex flex-wrap gap-4">
-              <Button size="lg" className="group bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 h-12 text-base shadow-lg shadow-primary/20">
+              <Button 
+                size="lg" 
+                className="group bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 h-12 text-base shadow-lg shadow-primary/20 hover:scale-[1.04] hover:shadow-primary/40 transition-all duration-200 ease-out"
+              >
                 Get a Quote
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Button>
-              <Button size="lg" variant="outline" className="border-border hover:bg-accent/50 h-12 px-8 text-base">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="group border-border hover:bg-accent/50 h-12 px-8 text-base transition-colors duration-200"
+              >
                 View Work
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Button>
             </div>
 

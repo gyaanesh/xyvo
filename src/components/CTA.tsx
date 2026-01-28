@@ -55,17 +55,29 @@ export default function CTA() {
 
   const handleMouseEnter = () => {
     gsap.to(buttonRef.current, {
-      scale: 1.05,
-      duration: 0.3,
+      scale: 1.04,
+      boxShadow: "0 0 30px 10px rgba(var(--primary), 0.5)",
+      duration: 0.2,
       ease: "power2.out",
+      overwrite: "auto"
     });
   };
 
   const handleMouseLeave = () => {
     gsap.to(buttonRef.current, {
       scale: 1,
-      duration: 0.3,
+      duration: 0.2,
       ease: "power2.out",
+      onComplete: () => {
+        // Resume pulse effect
+        gsap.to(buttonRef.current, {
+          boxShadow: "0 0 20px 5px rgba(var(--primary), 0.3)",
+          repeat: -1,
+          yoyo: true,
+          duration: 1.5,
+          ease: "sine.inOut",
+        });
+      }
     });
   };
 
