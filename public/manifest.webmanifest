@@ -1,7 +1,7 @@
 {
-  "name": "vly.ai application",
-  "short_name": "vly.ai",
-  "description": "vly.ai application",
+  "name": "XyvoNet application",
+  "short_name": "XyvoNet",
+  "description": "XyvoNet application",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

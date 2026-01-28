@@ -42,9 +42,9 @@ export default function Navbar() {
             className="flex items-center space-x-2"
           >
             <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">D</span>
+              <span className="text-primary-foreground font-bold text-lg">X</span>
             </div>
-            <span className="text-xl font-bold text-foreground">DevCraft</span>
+            <span className="text-xl font-bold text-foreground">XyvoNet</span>
           </motion.div>
 
           {/* Desktop Navigation */}
