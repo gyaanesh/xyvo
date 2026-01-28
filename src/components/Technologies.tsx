@@ -3,7 +3,7 @@ import {
   Code2, 
   Database, 
   Cloud, 
-  Layout, 
+  LayoutTemplate, 
   Server, 
   GitBranch, 
   TrendingUp, 
@@ -15,8 +15,7 @@ import {
   FileCode,
   Zap,
   Settings,
-  ShieldCheck,
-  FileJson
+  ShieldCheck
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -25,8 +24,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const technologies = [
   // Frontend
-  { name: "HTML5 & CSS3", category: "Frontend", icon: Layout, description: "Structural Foundation" },
-  { name: "JavaScript", category: "Frontend", icon: FileJson, description: "Interactive Logic" },
+  { name: "HTML5 & CSS3", category: "Frontend", icon: LayoutTemplate, description: "Structural Foundation" },
+  { name: "JavaScript", category: "Frontend", icon: FileCode, description: "Interactive Logic" },
   { name: "React", category: "Frontend", icon: Code2, description: "UI Library" },
   { name: "Next.js", category: "Frontend", icon: Layers, description: "React Framework" },
   { name: "Tailwind CSS", category: "Frontend", icon: Palette, description: "Modern Styling" },
