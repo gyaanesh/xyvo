@@ -1,11 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toast } from "sonner";
+import { useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +16,9 @@ export default function Contact() {
   const titleRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
+  
+  const submitContact = useMutation(api.contact.submit);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -54,10 +59,28 @@ export default function Contact() {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent! We'll get back to you soon.");
-    formRef.current?.reset();
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const data = {
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+    };
+
+    try {
+      await submitContact(data);
+      toast.success("Message sent! We'll get back to you soon.");
+      formRef.current?.reset();
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -79,20 +102,27 @@ export default function Contact() {
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Input placeholder="Your Name" required className="bg-card border-border" />
+                <Input name="name" placeholder="Your Name" required className="bg-card border-border" disabled={isSubmitting} />
               </div>
               <div>
-                <Input type="email" placeholder="Your Email" required className="bg-card border-border" />
+                <Input name="email" type="email" placeholder="Your Email" required className="bg-card border-border" disabled={isSubmitting} />
               </div>
             </div>
             <div>
-              <Input placeholder="Subject" required className="bg-card border-border" />
+              <Input name="subject" placeholder="Subject" required className="bg-card border-border" disabled={isSubmitting} />
             </div>
             <div>
-              <Textarea placeholder="Your Message" rows={6} required className="bg-card border-border resize-none" />
+              <Textarea name="message" placeholder="Your Message" rows={6} required className="bg-card border-border resize-none" disabled={isSubmitting} />
             </div>
-            <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90">
-              Send Message
+            <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                "Send Message"
+              )}
             </Button>
           </form>
 
