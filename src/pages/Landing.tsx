@@ -8,6 +8,7 @@ import Portfolio from "@/components/Portfolio";
 import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import BackgroundParticles from "@/components/BackgroundParticles";
 import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -67,7 +68,8 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
+      <BackgroundParticles />
       <Navbar />
       <Hero />
       <Services />
