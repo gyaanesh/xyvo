@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Terminal, Activity, Globe } from "lucide-react";
+import { ArrowRight, CheckCircle2, Terminal, Activity, Globe, Zap, Headphones, TrendingUp } from "lucide-react";
 import gsap from "gsap";
 
 export default function Hero() {
@@ -99,17 +99,17 @@ export default function Hero() {
               </Button>
             </div>
 
-            <div className="mt-10 flex items-center gap-6 text-sm text-muted-foreground">
+            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-primary" />
+                <Zap className="w-4 h-4 text-primary" />
                 <span>Fast Delivery</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-primary" />
+                <Headphones className="w-4 h-4 text-primary" />
                 <span>24/7 Support</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-primary" />
+                <TrendingUp className="w-4 h-4 text-primary" />
                 <span>SEO Optimized</span>
               </div>
             </div>
