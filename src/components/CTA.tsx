@@ -96,12 +96,12 @@ export default function CTA() {
               <Button 
                 ref={buttonRef}
                 size="lg" 
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg px-10 h-14 rounded-full shadow-xl transition-all"
+                className="group bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg px-10 h-14 rounded-full shadow-xl transition-all"
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
                 Start Your Project
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>
           </div>
